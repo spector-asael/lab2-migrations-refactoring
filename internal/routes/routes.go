@@ -12,7 +12,7 @@ func SetupRoute(mux *http.ServeMux) http.Handler{ // Function to set up the HTTP
 	mux.HandleFunc("/about", handlers.AboutHandler) 
 	mux.HandleFunc("/contact", handlers.ContactHandler)
 	mux.HandleFunc("/quote", handlers.QuoteHandler)
-	WrongPathErrorMiddleware := middleware.WrongPathErrorMiddleware(mux)
-	loggedMiddleware := middleware.LoggingMiddleware(WrongPathErrorMiddleware)
+	WrongPathErrorMiddleware := middleware.WrongPathErrorMiddleware(mux)  // handle wrong paths after logging.
+	loggedMiddleware := middleware.LoggingMiddleware(WrongPathErrorMiddleware) // log the requests first.
 	return loggedMiddleware
 }
