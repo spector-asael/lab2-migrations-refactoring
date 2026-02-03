@@ -8,7 +8,7 @@ import (
 func LoggingMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		log.Printf("Method: %s URL: %s", r.Method, r.URL.Path)
-		next.ServeHTTP(w, r) // Call the next handler
+		next.ServeHTTP(w, r) // Call the next handler 
 		log.Println("Request processed")
 	})
 }
